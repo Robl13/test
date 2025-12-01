@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mystique by Magda - Animowane Logo</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 40px;
+            background: linear-gradient(135deg, #f5f5dc 0%, #d4c5a9 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: 'Georgia', serif;
+        }
+
+        .logo-container {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: visible;
+        }
+
+        .logo-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Kwiatek lotosu */
+        .lotus-flower {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            animation: gentleRotate 20s ease-in-out infinite;
+        }
+
+        /* Płatki kwiatu */
+        .petal {
+            position: absolute;
+            width: 40px;
+            height: 60px;
+            background: linear-gradient(to top, #c9a961, #d4af6a);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            left: 50%;
+            top: 50%;
+            transform-origin: bottom center;
+            opacity: 0.9;
+        }
+
+        /* Rozmieszczenie płatków */
+        .petal:nth-child(1) {
+            transform: translate(-50%, -100%) rotate(0deg);
+            animation: petalPulse 3s ease-in-out infinite;
+        }
+
+        .petal:nth-child(2) {
+            transform: translate(-50%, -100%) rotate(45deg);
+            animation: petalPulse 3s ease-in-out 0.2s infinite;
+        }
+
+        .petal:nth-child(3) {
+            transform: translate(-50%, -100%) rotate(90deg);
+            animation: petalPulse 3s ease-in-out 0.4s infinite;
+        }
+
+        .petal:nth-child(4) {
+            transform: translate(-50%, -100%) rotate(135deg);
+            animation: petalPulse 3s ease-in-out 0.6s infinite;
+        }
+
+        .petal:nth-child(5) {
+            transform: translate(-50%, -100%) rotate(180deg);
+            animation: petalPulse 3s ease-in-out 0.8s infinite;
+        }
+
+        .petal:nth-child(6) {
+            transform: translate(-50%, -100%) rotate(225deg);
+            animation: petalPulse 3s ease-in-out 1s infinite;
+        }
+
+        .petal:nth-child(7) {
+            transform: translate(-50%, -100%) rotate(270deg);
+            animation: petalPulse 3s ease-in-out 1.2s infinite;
+        }
+
+        .petal:nth-child(8) {
+            transform: translate(-50%, -100%) rotate(315deg);
+            animation: petalPulse 3s ease-in-out 1.4s infinite;
+        }
+
+        /* Środek kwiatu */
+        .flower-center {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background: radial-gradient(circle, #d4af6a, #c9a961);
+            border-radius: 50%;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            animation: centerPulse 2s ease-in-out infinite;
+            box-shadow: 0 0 10px rgba(201, 169, 97, 0.5);
+        }
+
+        /* Tekst wokół logo */
+        .logo-text {
+            position: absolute;
+            font-size: 11px;
+            letter-spacing: 3px;
+            color: #c9a961;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .logo-text.top {
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .logo-text.bottom {
+            bottom: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* Animacje */
+        @keyframes petalPulse {
+            0%, 100% {
+                transform: translate(-50%, -100%) rotate(var(--rotation, 0deg)) scale(1);
+            }
+            50% {
+                transform: translate(-50%, -100%) rotate(var(--rotation, 0deg)) scale(1.1);
+            }
+        }
+
+        .petal:nth-child(1) { --rotation: 0deg; }
+        .petal:nth-child(2) { --rotation: 45deg; }
+        .petal:nth-child(3) { --rotation: 90deg; }
+        .petal:nth-child(4) { --rotation: 135deg; }
+        .petal:nth-child(5) { --rotation: 180deg; }
+        .petal:nth-child(6) { --rotation: 225deg; }
+        .petal:nth-child(7) { --rotation: 270deg; }
+        .petal:nth-child(8) { --rotation: 315deg; }
+
+        @keyframes centerPulse {
+            0%, 100% {
+                transform: translate(-50%, -50%) scale(1);
+                box-shadow: 0 0 10px rgba(201, 169, 97, 0.5);
+            }
+            50% {
+                transform: translate(-50%, -50%) scale(1.15);
+                box-shadow: 0 0 20px rgba(201, 169, 97, 0.8);
+            }
+        }
+
+        @keyframes gentleRotate {
+            0%, 100% {
+                transform: rotate(0deg);
+            }
+            50% {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Efekt na hover */
+        .logo-container:hover .lotus-flower {
+            animation: gentleRotate 2s ease-in-out infinite;
+        }
+
+        .logo-container:hover .petal {
+            animation: petalPulse 1s ease-in-out infinite;
+        }
+
+        .logo-container:hover .flower-center {
+            animation: centerPulse 1s ease-in-out infinite;
+        }
+
+        /* Informacja */
+        .info {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: white;
+            padding: 15px 30px;
+            border-radius: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            font-size: 14px;
+            color: #333;
+            text-align: center;
+        }
+
+        .info strong {
+            color: #c9a961;
+        }
+    </style>
+</head>
+<body>
+    <div class="logo-container">
+        <div class="logo-text top">MYSTIQUE</div>
+        <div class="logo-inner">
+            <div class="lotus-flower">
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="flower-center"></div>
+            </div>
+        </div>
+        <div class="logo-text bottom">BY MAGDA</div>
+    </div>
+
+    <div class="info">
+        <strong>Najedź kursorem na logo</strong>, aby zobaczyć szybszą animację!
+    </div>
+</body>
+</html>

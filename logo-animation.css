@@ -1,0 +1,141 @@
+/* ====================================
+   MYSTIQUE BY MAGDA - Animacja Logo
+   ==================================== */
+
+/* Główny kontener logo - dodaj tę klasę do swojego istniejącego logo */
+.mystique-logo-animated {
+    position: relative;
+    display: inline-block;
+}
+
+/* Animacja dla całego logo - delikatne pulsowanie */
+.mystique-logo-animated img,
+.mystique-logo-animated svg {
+    animation: logoGlow 3s ease-in-out infinite;
+    transition: transform 0.3s ease;
+}
+
+/* Efekt hover - logo się powiększa */
+.mystique-logo-animated:hover img,
+.mystique-logo-animated:hover svg {
+    transform: scale(1.05);
+    animation: logoGlow 1.5s ease-in-out infinite;
+}
+
+/* Animacja pulsowania/świecenia */
+@keyframes logoGlow {
+    0%, 100% {
+        filter: drop-shadow(0 0 5px rgba(201, 169, 97, 0.3));
+        transform: scale(1);
+    }
+    50% {
+        filter: drop-shadow(0 0 15px rgba(201, 169, 97, 0.6));
+        transform: scale(1.02);
+    }
+}
+
+/* ====================================
+   Jeśli logo jest SVG i chcesz animować elementy wewnątrz
+   ==================================== */
+
+/* Animacja dla płatków kwiatu w SVG */
+.mystique-logo-animated svg .petal,
+.mystique-logo-animated svg [class*="petal"],
+.mystique-logo-animated svg path:not(:first-child) {
+    animation: petalFloat 4s ease-in-out infinite;
+    transform-origin: center;
+}
+
+/* Opóźnienie dla poszczególnych płatków */
+.mystique-logo-animated svg .petal:nth-child(1) { animation-delay: 0s; }
+.mystique-logo-animated svg .petal:nth-child(2) { animation-delay: 0.2s; }
+.mystique-logo-animated svg .petal:nth-child(3) { animation-delay: 0.4s; }
+.mystique-logo-animated svg .petal:nth-child(4) { animation-delay: 0.6s; }
+.mystique-logo-animated svg .petal:nth-child(5) { animation-delay: 0.8s; }
+.mystique-logo-animated svg .petal:nth-child(6) { animation-delay: 1s; }
+.mystique-logo-animated svg .petal:nth-child(7) { animation-delay: 1.2s; }
+.mystique-logo-animated svg .petal:nth-child(8) { animation-delay: 1.4s; }
+
+@keyframes petalFloat {
+    0%, 100% {
+        transform: scale(1) rotate(0deg);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.05) rotate(2deg);
+        opacity: 0.9;
+    }
+}
+
+/* Animacja dla środka kwiatu */
+.mystique-logo-animated svg .center,
+.mystique-logo-animated svg [class*="center"],
+.mystique-logo-animated svg circle {
+    animation: centerPulse 2s ease-in-out infinite;
+    transform-origin: center;
+}
+
+@keyframes centerPulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+/* ====================================
+   Delikatna rotacja (opcjonalna)
+   ==================================== */
+
+.mystique-logo-animated.rotate {
+    animation: gentleRotate 30s linear infinite;
+}
+
+@keyframes gentleRotate {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ====================================
+   Animacja przy ładowaniu strony
+   ==================================== */
+
+.mystique-logo-animated.fade-in {
+    animation: fadeInScale 1s ease-out forwards;
+}
+
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* ====================================
+   Responsywność
+   ==================================== */
+
+@media (max-width: 768px) {
+    .mystique-logo-animated:hover img,
+    .mystique-logo-animated:hover svg {
+        transform: scale(1.03); /* Mniejsze powiększenie na mobile */
+    }
+}
+
+/* Wyłącz animacje dla użytkowników preferujących redukcję ruchu */
+@media (prefers-reduced-motion: reduce) {
+    .mystique-logo-animated *,
+    .mystique-logo-animated {
+        animation: none !important;
+        transition: none !important;
+    }
+}

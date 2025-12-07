@@ -1,0 +1,281 @@
+{
+  "name": "Company NIP Lookup Workflow",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "trigger-node",
+      "name": "When clicking 'Test workflow'",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "operation": "fromFile",
+        "fileFormat": "csv",
+        "binaryPropertyName": "data",
+        "options": {
+          "headerRow": true,
+          "delimiter": ","
+        }
+      },
+      "id": "read-csv-node",
+      "name": "Read CSV File",
+      "type": "n8n-nodes-base.spreadsheetFile",
+      "typeVersion": 2,
+      "position": [460, 300],
+      "notesInFlow": true,
+      "notes": "Wczytuje plik CSV z kolumną 'Nazwa firmy'"
+    },
+    {
+      "parameters": {
+        "batchSize": 1,
+        "options": {}
+      },
+      "id": "loop-node",
+      "name": "Loop Over Items",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [680, 300],
+      "notesInFlow": true,
+      "notes": "Przetwarza każdy rekord osobno"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "=https://api.nip-lookup.pl/v1/search?name={{ encodeURIComponent($json[\"Nazwa firmy\"]) }}",
+        "authentication": "none",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          },
+          "timeout": 10000
+        }
+      },
+      "id": "http-request-node",
+      "name": "Search NIP API",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [900, 300],
+      "notesInFlow": true,
+      "notes": "Wyszukuje NIP firmy w API"
+    },
+    {
+      "parameters": {
+        "mode": "manual",
+        "duplicateItem": false,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "field-nazwa-firmy",
+              "name": "Nazwa firmy",
+              "value": "={{ $('Loop Over Items').item.json[\"Nazwa firmy\"] }}",
+              "type": "string"
+            },
+            {
+              "id": "field-nip",
+              "name": "NIP",
+              "value": "={{ $json.nip || $json.data?.nip || $json.result?.nip || 'Nie znaleziono' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeBinary": false
+        }
+      },
+      "id": "set-node",
+      "name": "Add NIP Column",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [1120, 300],
+      "notesInFlow": true,
+      "notes": "Łączy nazwę firmy z numerem NIP"
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "destinationFieldName": "allData",
+        "include": "allFieldsExceptBinary",
+        "options": {}
+      },
+      "id": "aggregate-node",
+      "name": "Aggregate Results",
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [1340, 180],
+      "notesInFlow": true,
+      "notes": "Zbiera wszystkie przetworzone rekordy"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Pobierz zagregowane dane\nconst aggregatedData = $input.first().json.allData;\n\n// Zwróć każdy rekord jako osobny item\nreturn aggregatedData.map(item => ({ json: item }));"
+      },
+      "id": "code-split-node",
+      "name": "Split Aggregated Data",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1560, 180],
+      "notesInFlow": true,
+      "notes": "Rozdziela zagregowane dane na osobne rekordy"
+    },
+    {
+      "parameters": {
+        "operation": "toFile",
+        "fileFormat": "csv",
+        "binaryPropertyName": "data",
+        "options": {
+          "fileName": "firmy_z_nip.csv",
+          "headerRow": true
+        }
+      },
+      "id": "write-csv-node",
+      "name": "Write CSV File",
+      "type": "n8n-nodes-base.spreadsheetFile",
+      "typeVersion": 2,
+      "position": [1780, 180],
+      "notesInFlow": true,
+      "notes": "Zapisuje wynikowy plik CSV z kolumnami: Nazwa firmy, NIP"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "condition-check-done",
+              "leftValue": "={{ $json }}",
+              "rightValue": "",
+              "operator": {
+                "type": "object",
+                "operation": "notEmpty"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "if-done-node",
+      "name": "Check If Done",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [1340, 300]
+    }
+  ],
+  "connections": {
+    "When clicking 'Test workflow'": {
+      "main": [
+        [
+          {
+            "node": "Read CSV File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read CSV File": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [
+          {
+            "node": "Search NIP API",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Aggregate Results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search NIP API": {
+      "main": [
+        [
+          {
+            "node": "Add NIP Column",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Add NIP Column": {
+      "main": [
+        [
+          {
+            "node": "Check If Done",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check If Done": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Aggregate Results": {
+      "main": [
+        [
+          {
+            "node": "Split Aggregated Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Aggregated Data": {
+      "main": [
+        [
+          {
+            "node": "Write CSV File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "tags": [],
+  "triggerCount": 0,
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "workflow-nip-lookup"
+  }
+}
